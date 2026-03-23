@@ -41,7 +41,7 @@ export const appConfig: ApplicationConfig = {
         },
         {
             provide: CONTEXT_ROOT,
-            useValue: '/app'
+            useValue: '/mini-api'
         },
         {
             provide: APP_BASE_HREF,

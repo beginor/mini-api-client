@@ -76,7 +76,7 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "projects/handset/src/main.ts",
-            "baseHref": "/app/handset/",
+            "baseHref": "/mini-api/handset/",
             "polyfills": [
               "zone.js",
               "@angular/localize/init"
@@ -116,6 +116,10 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "host": "127.0.0.1",
+            "proxyConfig": "proxy.conf.mjs"
+          },
           "configurations": {
             "production": {
               "buildTarget": "handset:build:production"
@@ -171,7 +175,7 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "projects/web/src/main.ts",
-            "baseHref": "/app/web/",
+            "baseHref": "/mini-api/web/",
             "polyfills": [
               "zone.js",
               "@angular/localize/init",
@@ -230,7 +234,8 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "host": "127.0.0.1"
+            "host": "127.0.0.1",
+            "proxyConfig": "proxy.conf.mjs"
           },
           "configurations": {
             "production": {
