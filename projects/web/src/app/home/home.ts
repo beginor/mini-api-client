@@ -18,7 +18,6 @@ import { Home as HomeService } from '../common/services/home';
         NzAlertComponent,
         NzIconModule,
     ],
-    providers: [Home],
     templateUrl: './home.html',
     styleUrl: './home.css'
 })
@@ -30,7 +29,7 @@ export class Home implements OnInit {
     public ngOnInit(): void {
         this.ui.breadcrumbs.set([
             { label: '首页' }
-        ])
+        ]);
     }
 
     protected onClick(): void {

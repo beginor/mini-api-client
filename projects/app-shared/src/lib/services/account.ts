@@ -66,6 +66,7 @@ export class Account {
 
     private keepOnline(): void {
         this.getAccountInfo().subscribe({
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
             next: _val => {
                 // console.log(_val);
                 setTimeout(
