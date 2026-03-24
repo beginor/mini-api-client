@@ -21,14 +21,16 @@
     nz-dropdown nzPlacement="bottomRight" [nzDropdownMenu]="accountMenu"
     nzTrigger="click">
     <nz-icon nzType="user" />
-    匿名用户
+    {{account.fullName()}}
   </button>
   <nz-dropdown-menu #accountMenu>
     <ul nz-menu>
-      <li nz-menu-item>
-        <nz-icon nzType="login" nzTheme="outline" /> 登录
-      </li>
-      <li nz-menu-divider></li>
+      @if (!account.current().id) {
+        <li nz-menu-item>
+          <nz-icon nzType="login" nzTheme="outline" /> 登录
+        </li>
+        <li nz-menu-divider></li>
+      }
       <li nz-menu-item>
         <nz-icon nzType="question-circle" nzTheme="outline" /> 帮助
       </li>

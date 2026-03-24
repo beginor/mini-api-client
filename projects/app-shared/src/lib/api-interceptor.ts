@@ -3,7 +3,7 @@ import {
     HttpRequest, HttpInterceptorFn, HttpHandlerFn
 } from '@angular/common/http';
 
-import { AccountService } from './account.service';
+import { Account } from './services/account';
 import { API_ROOT } from './inject-tokens';
 
 export function makeAbsoluteUrl(url: string): string {
@@ -16,7 +16,7 @@ export const apiInterceptor: HttpInterceptorFn = (
     next: HttpHandlerFn
 ) => {
     const apiRoot = inject(API_ROOT);
-    const account = inject(AccountService);
+    const account = inject(Account);
     if (req.url.startsWith(apiRoot) ||
         req.url.startsWith(makeAbsoluteUrl(apiRoot))
     ) {

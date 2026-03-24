@@ -7,7 +7,7 @@ import {
     inject,
 } from '@angular/core';
 import {
-    provideHttpClient, withFetch,
+    provideHttpClient, withFetch, withInterceptors
 } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { NzModalService } from 'ng-zorro-antd/modal';
@@ -15,7 +15,7 @@ import { NzMessageService } from 'ng-zorro-antd/message';
 import { provideNzI18n, zh_CN } from 'ng-zorro-antd/i18n';
 
 import {
-    isProd, CONTEXT_ROOT, API_ROOT, IS_PRODUCTION,
+    apiInterceptor, isProd, CONTEXT_ROOT, API_ROOT, IS_PRODUCTION
 } from 'app-shared';
 
 import { routes } from './app.routes';
@@ -25,7 +25,7 @@ export const appConfig: ApplicationConfig = {
         provideBrowserGlobalErrorListeners(),
         provideZoneChangeDetection({eventCoalescing: true}),
         provideRouter(routes),
-        provideHttpClient(withFetch()),
+        provideHttpClient(withFetch(), withInterceptors([apiInterceptor])),
         provideNzI18n(zh_CN),
         {
             provide: NzModalService,

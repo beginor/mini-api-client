@@ -2,7 +2,7 @@ import { ErrorHandler, Injectable, inject } from '@angular/core';
 import { Location } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 
-import { AccountService } from './account.service';
+import { Account } from './services/account';
 import { API_ROOT, IS_PRODUCTION } from './inject-tokens';
 
 @Injectable({
@@ -14,7 +14,7 @@ export class HttpErrorHandler implements ErrorHandler {
     private http = inject(HttpClient);
     private apiRoot = inject(API_ROOT);
     private isProduction = inject(IS_PRODUCTION);
-    private account = inject(AccountService);
+    private account = inject(Account);
 
     private url = `${this.apiRoot}/client-errors`;
 

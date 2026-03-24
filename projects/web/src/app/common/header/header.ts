@@ -2,11 +2,12 @@ import { Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import { NzBreadCrumbModule} from 'ng-zorro-antd/breadcrumb';
-import { NzDropDownModule } from 'ng-zorro-antd/dropdown';
+import { NzDropdownModule } from 'ng-zorro-antd/dropdown';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 
 import { Ui } from '../services/ui';
+import { Account } from 'app-shared';
 
 
 @Component ({
@@ -14,7 +15,7 @@ import { Ui } from '../services/ui';
     imports: [
         RouterModule,
         NzBreadCrumbModule,
-        NzDropDownModule,
+        NzDropdownModule,
         NzIconModule,
         NzButtonModule,
     ],
@@ -24,5 +25,6 @@ import { Ui } from '../services/ui';
 export class Header {
 
     protected ui: Ui = inject(Ui);
+    protected account = inject(Account);
 
 }
